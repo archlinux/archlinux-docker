@@ -14,11 +14,11 @@ FROM alpine:3.24 AS verify
 
 RUN apk add --no-cache curl tar zstd
 
-RUN curl -sOJL "https://gitlab.archlinux.org/api/v4/projects/10185/packages/generic/rootfs/20261129.0.632636/base-devel-20261129.0.632636.tar.zst" && \
-    echo "817bf36ba9c82020a286f7c5c1cb501cb1050a88d7fc6938d46bda57c5b47393  base-devel-20261129.0.632636.tar.zst" > /tmp/sha256sums.txt && \
+RUN curl -sOJL "https://gitlab.archlinux.org/api/v4/projects/10185/packages/generic/rootfs/20261129.0.632788/base-devel-20261129.0.632788.tar.zst" && \
+    echo "e7d29d793c31eebd5c963a1bb430050fd34567e062e184c59c05b2abe1c2ad8e  base-devel-20261129.0.632788.tar.zst" > /tmp/sha256sums.txt && \
     sha256sum -c /tmp/sha256sums.txt && \
     mkdir /rootfs && \
-    tar -C /rootfs --extract --file base-devel-20261129.0.632636.tar.zst
+    tar -C /rootfs --extract --file base-devel-20261129.0.632788.tar.zst
 
 FROM scratch AS root
 
@@ -29,14 +29,14 @@ LABEL org.opencontainers.image.url="https://gitlab.archlinux.org/archlinux/archl
 LABEL org.opencontainers.image.documentation="https://wiki.archlinux.org/title/Docker#Arch_Linux"
 LABEL org.opencontainers.image.source="https://gitlab.archlinux.org/archlinux/archlinux-docker"
 LABEL org.opencontainers.image.licenses="GPL-3.0-or-later"
-LABEL org.opencontainers.image.version="20261129.0.632636"
+LABEL org.opencontainers.image.version="20261129.0.632788"
 LABEL org.opencontainers.image.revision="d9f7a01562208910488140c54ffe402c3e7a231e"
-LABEL org.opencontainers.image.created="2026-11-29T00:09:11+00:00"
+LABEL org.opencontainers.image.created="2026-11-29T09:09:05+00:00"
 
 COPY --from=verify /rootfs/ /
 
 RUN ldconfig && \
-    sed -i '/BUILD_ID/a VERSION_ID=20261129.0.632636' /etc/os-release
+    sed -i '/BUILD_ID/a VERSION_ID=20261129.0.632788' /etc/os-release
 
 ENV LANG=C.UTF-8
 CMD ["/usr/bin/bash"]
